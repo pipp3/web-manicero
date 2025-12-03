@@ -1,0 +1,39 @@
+import React from 'react';
+import { PedidoEstado } from '@/types/pedido';
+
+interface OrderStatusBadgeProps {
+    status: PedidoEstado;
+    className?: string;
+}
+
+const statusConfig: Record<PedidoEstado, { label: string; className: string }> = {
+    pendiente: {
+        label: 'Pendiente',
+        className: 'badge-warning',
+    },
+    en_proceso: {
+        label: 'En Proceso',
+        className: 'badge-info',
+    },
+    completado: {
+        label: 'Completado',
+        className: 'badge-success',
+    },
+    cancelado: {
+        label: 'Cancelado',
+        className: 'badge-error',
+    },
+};
+
+export default function OrderStatusBadge({ status, className }: OrderStatusBadgeProps) {
+    const config = statusConfig[status] || {
+        label: status,
+        className: 'badge-ghost',
+    };
+
+    return (
+        <span className={`badge ${config.className} gap-2 ${className || ''}`}>
+            {config.label}
+        </span>
+    );
+}
